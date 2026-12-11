@@ -1,0 +1,187 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #fce4ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+  perspective: 1000px;
+}
+
+/* === ESTILOS DEL SOBRE === */
+.envelope-wrapper {
+  text-align: center;
+  cursor: pointer;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.envelope-wrapper.fade-out {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  background-color: #f8bbd0;
+  border-radius: 8px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  margin: 0 auto;
+  transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+}
+
+.pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid #f48fb1;
+  border-right: 160px solid #f48fb1;
+  border-top: 110px solid transparent;
+  border-bottom: 110px solid #f06292;
+  border-radius: 0 0 8px 8px;
+  z-index: 3;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 120px solid #ec407a;
+  transform-origin: top;
+  transition: transform 0.6s ease-in-out;
+  z-index: 4;
+}
+
+.heart {
+  position: absolute;
+  top: 105px;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 26px;
+  height: 26px;
+  background-color: #d81b60;
+  z-index: 5;
+  transition: opacity 0.3s ease;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background-color: #d81b60;
+  border-radius: 50%;
+}
+
+.heart::before { top: -13px; left: 0; }
+.heart::after { left: -13px; top: 0; }
+
+.instruction {
+  margin-top: 25px;
+  color: #ad1457;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* APERTURA DEL SOBRE */
+.envelope-wrapper.open .heart {
+  opacity: 0;
+}
+
+.envelope-wrapper.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* === ESTILOS DE LA CARTA (VENTANA MODAL) === */
+.letter-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+  z-index: 10;
+}
+
+.letter-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.letter-content {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  transform: translateY(30px);
+  transition: transform 0.8s ease;
+}
+
+.letter-modal.show .letter-content {
+  transform: translateY(0);
+}
+
+.letter-content h2 {
+  color: #c2185b;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.letter-content p {
+  color: #444;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.photo-gallery {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  justify-content: center;
+}
+
+.photo-gallery img {
+  width: 48%;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.signature {
+  text-align: right;
+  font-weight: bold;
+  color: #ad1457;
+}
